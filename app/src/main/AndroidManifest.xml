@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- ============================================= -->
+    <!-- FOREGROUND SERVICE PERMISSION                 -->
+    <!-- ============================================= -->
+
+
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <uses-feature
+        android:name="android.hardware.camera.any"
+        android:required="false" />
+
+
+    <!-- ============================================= -->
+    <!-- ALLOW TASKLOCK TO DISCOVER LAUNCHER APPS     -->
+    <!-- ============================================= -->
+
+    <queries>
+
+        <intent>
+
+            <action
+                android:name="android.intent.action.MAIN" />
+
+            <category
+                android:name="android.intent.category.LAUNCHER" />
+
+        </intent>
+
+    </queries>
+
+
+    <!-- ============================================= -->
+    <!-- APPLICATION                                   -->
+    <!-- ============================================= -->
+    <application
+
+        android:allowBackup="true"
+
+        android:dataExtractionRules="@xml/data_extraction_rules"
+
+        android:fullBackupContent="@xml/backup_rules"
+
+        android:icon="@mipmap/ic_launcher"
+
+        android:label="@string/app_name"
+
+        android:roundIcon="@mipmap/ic_launcher_round"
+
+        android:supportsRtl="true"
+
+        android:theme="@style/Theme.TaskLock">
+
+
+        <!-- ========================================= -->
+        <!-- MAIN TASKLOCK SCREEN                      -->
+        <!-- ========================================= -->
+
+        <activity
+
+            android:name=".MainActivity"
+
+            android:exported="true"
+
+            android:label="@string/app_name"
+
+            android:theme="@style/Theme.TaskLock"
+
+            android:windowSoftInputMode="adjustResize">
+
+            <intent-filter>
+
+                <action
+                    android:name="android.intent.action.MAIN" />
+
+                <category
+                    android:name="android.intent.category.LAUNCHER" />
+
+            </intent-filter>
+
+        </activity>
+
+
+        <!-- ========================================= -->
+        <!-- TASK EXECUTION                            -->
+        <!-- ========================================= -->
+
+        <activity
+            android:name=".TaskExecutionActivity"
+            android:exported="false" />
+
+
+        <!-- ========================================= -->
+        <!-- LOCK SCREEN                               -->
+        <!-- ========================================= -->
+
+        <activity
+            android:name=".LockScreenActivity"
+            android:exported="false" />
+
+
+        <!-- ========================================= -->
+        <!-- TASK EXPIRED                              -->
+        <!-- ========================================= -->
+
+        <activity
+            android:name=".TaskExpiredActivity"
+            android:exported="false" />
+
+
+        <!-- ========================================= -->
+        <!-- TASK CONFIRMATION                         -->
+        <!-- ========================================= -->
+
+        <activity
+            android:name=".TaskConfirmationActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AIVerificationActivity"
+            android:exported="false" />
+
+
+        <!-- ========================================= -->
+        <!-- ACCESSIBILITY SERVICE                     -->
+        <!-- ========================================= -->
+
+        <service
+
+            android:name=".service.TaskLockAccessibilityService"
+
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+
+            android:exported="false">
+
+            <intent-filter>
+
+                <action
+                    android:name="android.accessibilityservice.AccessibilityService" />
+
+            </intent-filter>
+
+            <meta-data
+
+                android:name="android.accessibilityservice"
+
+                android:resource="@xml/accessibility_service_config" />
+
+        </service>
+
+
+        <!-- ========================================= -->
+        <!-- FOREGROUND MONITORING SERVICE              -->
+        <!-- ========================================= -->
+
+        <service
+
+            android:name=".TaskLockForegroundService"
+
+            android:exported="false" />
+
+
+    </application>
+
+</manifest>
